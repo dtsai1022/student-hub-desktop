@@ -1,4 +1,4 @@
-﻿# Student Hub Desktop Releases
+# Student Hub Desktop Releases
 
 This repository hosts public download and auto-update assets for Student Hub Desktop.
 
