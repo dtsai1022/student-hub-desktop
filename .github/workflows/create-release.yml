@@ -1,0 +1,56 @@
+name: Create Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.2.5)'
+        required: true
+        default: 'v1.2.5'
+      release_name:
+        description: 'Release name'
+        required: true
+        default: 'Student Hub Desktop v1.2.5'
+      prerelease:
+        description: 'Mark as pre-release'
+        required: false
+        default: 'false'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create GitHub Release and upload assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag }}
+          name: ${{ github.event.inputs.release_name }}
+          prerelease: ${{ github.event.inputs.prerelease == 'true' }}
+          body: |
+            ## Student Hub Desktop ${{ github.event.inputs.tag }}
+
+            ### ⬇️ Download
+
+            | Platform | Installer |
+            |----------|-----------|
+            | Windows  | See assets below |
+
+            > **Note:** macOS and Linux versions are not yet available.
+
+            ### 🖥️ System Requirements
+            - **OS:** Windows 10 or later (64-bit recommended)
+            - **Disk Space:** ~85 MB
+
+            ### 🔄 Auto-Updates
+            Once installed, Student Hub Desktop will automatically check for new versions.
+            Update metadata is served via `latest.yml`.
+          files: |
+            releases/Student Hub Setup 1.2.5.exe
+            releases/Student Hub Setup 1.2.5.exe.blockmap
+            releases/latest.yml
